@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HerCycle - History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">HerCycle</div>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('history') }}" class="active">History</a>
+            <a href="{{ url_for('calendar') }}">Calendar</a>
+        </nav>
+        <div class="toggle-wrapper">
+            <span>Dark mode</span>
+            <label class="switch">
+                <input id="theme-toggle" type="checkbox" />
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h1>Cycle History</h1>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Cycle Length</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cycle in cycles %}
+                        <tr>
+                            <td>{{ cycle.start_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ cycle.end_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ cycle.cycle_length if cycle.cycle_length else '—' }}</td>
+                            <td>{{ cycle.notes or '' }}</td>
+                            <td>
+                                <form method="post" action="{{ url_for('delete_cycle', cycle_id=cycle.id) }}">
+                                    <button class="danger-btn" type="submit">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="empty-state">No cycles logged yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

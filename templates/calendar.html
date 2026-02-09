@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HerCycle - Calendar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">HerCycle</div>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('calendar') }}" class="active">Calendar</a>
+        </nav>
+        <div class="toggle-wrapper">
+            <span>Dark mode</span>
+            <label class="switch">
+                <input id="theme-toggle" type="checkbox" />
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <div class="calendar-header">
+                <button id="prev-month" class="ghost-btn">&#8592;</button>
+                <h1 id="calendar-title">Calendar</h1>
+                <button id="next-month" class="ghost-btn">&#8594;</button>
+            </div>
+            <div class="legend">
+                <span class="legend-item"><span class="dot period"></span> Logged period</span>
+                <span class="legend-item"><span class="dot predicted"></span> Predicted period</span>
+                <span class="legend-item"><span class="dot fertile"></span> Fertile window</span>
+            </div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

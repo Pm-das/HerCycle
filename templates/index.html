@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HerCycle - Cycle Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">HerCycle</div>
+        <nav>
+            <a href="{{ url_for('index') }}" class="active">Home</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('calendar') }}">Calendar</a>
+        </nav>
+        <div class="toggle-wrapper">
+            <span>Dark mode</span>
+            <label class="switch">
+                <input id="theme-toggle" type="checkbox" />
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h1>Track Your Cycle</h1>
+            <p class="subtitle">Add your latest period dates to keep predictions accurate.</p>
+            <form id="cycle-form">
+                <div class="form-row">
+                    <label for="start_date">Start date</label>
+                    <input type="date" id="start_date" name="start_date" required />
+                </div>
+                <div class="form-row">
+                    <label for="end_date">End date</label>
+                    <input type="date" id="end_date" name="end_date" required />
+                </div>
+                <div class="form-row">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Mood, symptoms, flow..."></textarea>
+                </div>
+                <button type="submit" class="primary-btn">Save cycle</button>
+                <p id="form-message" class="form-message" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <section class="card" id="prediction-card">
+            <h2>Prediction Snapshot</h2>
+            <div class="prediction-grid">
+                <div>
+                    <h3>Next period</h3>
+                    <p id="next-period">Add at least two cycles.</p>
+                </div>
+                <div>
+                    <h3>Ovulation</h3>
+                    <p id="ovulation-date">—</p>
+                </div>
+                <div>
+                    <h3>Fertile window</h3>
+                    <p id="fertile-window">—</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card tips">
+            <h2>Healthy Habits</h2>
+            <ul>
+                <li>Drink water throughout the day.</li>
+                <li>Prioritize sleep and gentle movement.</li>
+                <li>Track symptoms to notice patterns.</li>
+            </ul>
+        </section>
+    </main>
+
+    <div class="modal" id="fact-modal" aria-hidden="true">
+        <div class="modal-content">
+            <h2>Did you know?</h2>
+            <p id="fact-text"></p>
+            <button id="close-modal" class="primary-btn">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        const FACTS = {{ facts|tojson }};
+    </script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

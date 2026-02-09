@@ -1,0 +1,395 @@
+:root {
+    --pink: #f8b9d4;
+    --pink-dark: #e88ab5;
+    --white: #ffffff;
+    --soft-gray: #f5f2f5;
+    --text: #2b2b2b;
+    --dark-bg: #1f1f24;
+    --dark-surface: #2c2c34;
+    --dark-text: #f1eef6;
+    --purple: #8d7bbd;
+    --green: #6ccf9b;
+    --red: #f06a7a;
+    --pink-light: #f9c7db;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background: var(--soft-gray);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+body.dark {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .navbar {
+    background: var(--dark-surface);
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--pink-dark);
+}
+
+.navbar nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: inherit;
+    font-weight: 500;
+}
+
+.navbar nav a.active {
+    color: var(--pink-dark);
+}
+
+.toggle-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.container {
+    width: min(100%, 1100px);
+    margin: 2rem auto;
+    padding: 0 1.5rem 2rem;
+    display: grid;
+    gap: 1.5rem;
+}
+
+.card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+body.dark .card {
+    background: var(--dark-surface);
+}
+
+h1, h2, h3 {
+    margin-bottom: 0.75rem;
+}
+
+.subtitle {
+    margin-bottom: 1.5rem;
+    color: #6b6b6b;
+}
+
+body.dark .subtitle {
+    color: #b9b9c9;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+input, textarea {
+    padding: 0.75rem;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #fff;
+}
+
+body.dark input,
+body.dark textarea {
+    background: #3a3a44;
+    border-color: #4a4a55;
+    color: var(--dark-text);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+}
+
+.primary-btn {
+    background: var(--pink-dark);
+    color: #fff;
+}
+
+.primary-btn:hover {
+    background: #d870a0;
+}
+
+.danger-btn {
+    background: #f05c6c;
+    color: #fff;
+}
+
+.ghost-btn {
+    background: transparent;
+    border: 1px solid var(--pink-dark);
+    color: var(--pink-dark);
+    padding: 0.4rem 1rem;
+}
+
+body.dark .ghost-btn {
+    border-color: var(--purple);
+    color: var(--purple);
+}
+
+.form-message {
+    margin-top: 0.75rem;
+    font-weight: 600;
+}
+
+.form-message.error {
+    color: #d34759;
+}
+
+.form-message.success {
+    color: #31965f;
+}
+
+.prediction-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+
+.tips ul {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+}
+
+.tips li::before {
+    content: "✓";
+    color: var(--pink-dark);
+    margin-right: 0.5rem;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid #e9e3e8;
+}
+
+body.dark th,
+body.dark td {
+    border-color: #3d3d46;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+    color: #777;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 16px;
+    max-width: 420px;
+    text-align: center;
+}
+
+body.dark .modal-content {
+    background: var(--dark-surface);
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 999px;
+}
+
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked + .slider {
+    background-color: var(--purple);
+}
+
+input:checked + .slider::before {
+    transform: translateX(20px);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot.period {
+    background: var(--red);
+}
+
+.dot.predicted {
+    background: var(--pink-light);
+}
+
+.dot.fertile {
+    background: var(--green);
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+}
+
+.calendar-label {
+    text-align: center;
+    font-weight: 600;
+    padding: 0.5rem 0;
+    color: #7a6a7a;
+}
+
+body.dark .calendar-label {
+    color: #c5c0d6;
+}
+
+.calendar-day {
+    padding: 0.75rem;
+    border-radius: 12px;
+    background: #fef7fb;
+    min-height: 70px;
+    position: relative;
+}
+
+body.dark .calendar-day {
+    background: #34343d;
+}
+
+.calendar-day .date-number {
+    font-weight: 600;
+}
+
+.calendar-day .badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    color: #fff;
+}
+
+.badge.period {
+    background: var(--red);
+}
+
+.badge.predicted {
+    background: var(--pink-dark);
+}
+
+.badge.fertile {
+    background: var(--green);
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        gap: 1rem;
+    }
+
+    .container {
+        margin-top: 1rem;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
